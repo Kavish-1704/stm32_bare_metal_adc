@@ -64,10 +64,10 @@ LDR R1, [R0,#ADC_SQR3]
 ORR R1, R1, #(18<<0)
 STR R1, [R0,#ADC_SQR3]
 
-/* We must use ADC_CCR (Offset 0x304), NOT ADC_CR2 */
-    LDR R1, [R0, #ADC_CCR]      /* Load the Common Control Register */
-    ORR R1, R1, #(1 << 23)      /* Set Bit 23 (TSVREFE) */
-    STR R1, [R0, #ADC_CCR]
+
+LDR R1, [R0, #ADC_CCR]
+ORR R1, R1, #(1 << 23)      /* Set Bit 23 (TSVREFE) */
+STR R1, [R0, #ADC_CCR]
 
 // WAKING UP TH3 SENSOR
 LDR R0, =ADC1_BASE

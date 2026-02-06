@@ -22,9 +22,9 @@ extern void adc_main(void); // 1. Declaration
 
 int main(void)
 {
-    /* 2. Call the function here! */
+
     adc_main(); 
 
-    /* Loop forever (in case the assembly returns, which it shouldn't) */
+
     for(;;);
 }

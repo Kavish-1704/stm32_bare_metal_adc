@@ -138,12 +138,12 @@ ORR R1, R1, #(18<<0)
 STR R1, [R0,#ADC_SQR3]
  8000232:	6341      	str	r1, [r0, #52]	@ 0x34
 
-/* We must use ADC_CCR (Offset 0x304), NOT ADC_CR2 */
-    LDR R1, [R0, #ADC_CCR]      /* Load the Common Control Register */
+
+LDR R1, [R0, #ADC_CCR]
  8000234:	f8d0 1304 	ldr.w	r1, [r0, #772]	@ 0x304
-    ORR R1, R1, #(1 << 23)      /* Set Bit 23 (TSVREFE) */
+ORR R1, R1, #(1 << 23)      /* Set Bit 23 (TSVREFE) */
  8000238:	f441 0100 	orr.w	r1, r1, #8388608	@ 0x800000
-    STR R1, [R0, #ADC_CCR]
+STR R1, [R0, #ADC_CCR]
  800023c:	f8c0 1304 	str.w	r1, [r0, #772]	@ 0x304
 
 // WAKING UP TH3 SENSOR
@@ -246,11 +246,11 @@ int main(void)
 {
  8000298:	b580      	push	{r7, lr}
  800029a:	af00      	add	r7, sp, #0
-    /* 2. Call the function here! */
+
     adc_main(); 
  800029c:	f7ff ffb2 	bl	8000204 <adc_main>
 
-    /* Loop forever (in case the assembly returns, which it shouldn't) */
+
     for(;;);
  80002a0:	bf00      	nop
  80002a2:	e7fd      	b.n	80002a0 <main+0x8>

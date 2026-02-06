@@ -1,0 +1,25 @@
+# --- Build Artifacts (Trash) ---
+Debug/
+Release/
+build/
+*.elf
+*.bin
+*.hex
+*.map
+*.o
+*.d
+*.su
+*.list
+
+# --- VS Code (Local settings) ---
+.vscode/
+*.code-workspace
+
+# --- Mac OS (System Trash) ---
+.DS_Store
+
+# --- STM32CubeIDE / Eclipse ---
+# Keep .project and .cproject if you want to preserve IDE settings, 
+# but definitely ignore the local settings folder:
+.settings/
+.mxproject
